@@ -24,7 +24,7 @@ Os botões de compra estão habilitados visualmente e não navegam enquanto os l
 
 ## Identidade
 
-Tokens em `assets/tokens.css`; componentes em `assets/style.css`. Fraunces e Inter via Google Fonts, com fallbacks locais. Ícones SVG em traço de 1,75 px. Capas modulares criadas em HTML/CSS. Template A5 disponível para impressão pelo navegador. O conteúdo da ficha-template usa campos editoriais, e não constitui receita validada.
+Tokens em `assets/tokens.css`; componentes em `assets/style.css`. Nunito e Inter via Google Fonts, com fallbacks locais. Ícones SVG em traço de 1,75 px. Capas modulares criadas em HTML/CSS. Template A5 disponível para impressão pelo navegador. O conteúdo da ficha-template usa campos editoriais, e não constitui receita validada.
 
 ## Imagens
 
@@ -33,3 +33,7 @@ Imagens ilustrativas originais geradas com a ferramenta integrada Imagegen; não
 ## Conteúdo editorial
 
 A copy comercial foi preservada conforme solicitação. Sua implementação não certifica alegações nutricionais, tempo total de preparo, validade, segurança de porções por porte ou termos comerciais. O guia visual de marca distingue apresentação ilustrativa de prova real. A fonte original permanece intacta para revisão pelo responsável pelo produto.
+
+## Refinamento visual v2
+
+Identidade baseada na capa e na página 005 de GUIA-PRINCIPAL, consultadas no chat CRIAÇÃO DE ENTREGÁVEIS. Capa real copiada para assets/capa-guia.png. Ajustes em assets/refinement.css: fontes arredondadas, vidro translúcido, negritos destacados e remoção do CTA fixo. A fonte original da copy permanece intacta; a renderização troca travessões e reticências por pontuação comum conforme solicitado.
