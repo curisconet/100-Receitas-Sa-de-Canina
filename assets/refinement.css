@@ -53,7 +53,12 @@ section { padding: 88px 24px; }
 .plan { background: #fafcf9ed; padding: 34px 26px; box-shadow: inset 0 1px 0 white,0 18px 55px #071c1926; }
 .dark .plan h3 { font-family: var(--heading); font-size: 23px; font-weight: 900; }
 .dark .plan strong { color: var(--forest); text-decoration-color: #d9773655; }
-.plan.featured { border: 2px solid #e6b58f; background: linear-gradient(150deg,#fffcf6f5,#fffffff0); }
+.plans { gap: 32px; margin-top: 56px; }
+.plan.featured { position: relative; padding-top: 48px; border: 2px solid #d4af59; background: linear-gradient(150deg,#fffcf3f5,#fffffff0); box-shadow: 0 0 0 5px #d4af5914,inset 0 1px 0 white,0 20px 55px #071c1930; }
+.premium-badge { position: absolute; left: 50%; top: 0; transform: translate(-50%,-50%); display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 9px 24px; border: 1px solid #f7dfa0; border-radius: 999px; background: linear-gradient(135deg,#f7e4ab,#dab65f); color: #344022; font: 900 14px/1.3 var(--heading); letter-spacing: .06em; white-space: nowrap; box-shadow: inset 0 1px 0 #fff9,0 6px 18px #10291c26; }
+.dark .plan.featured h3 { font-size: 29px; margin-top: 6px; }
+.plan-subtitle { display: block; margin-top: 10px; font-size: 19px; line-height: 1.3; font-weight: 800; letter-spacing: -.02em; }
+@media (max-width: 700px) { .plans { gap: 44px; } .plan.featured { padding-top: 44px; } }
 .plan li { border-color: #1e3f3210; padding: 12px 0; }
 .plan .price strong { letter-spacing: -.04em; line-height: 1.2; }
 .guarantee-section { background: radial-gradient(ellipse at 20% 70%,#d977361b,transparent 55%),radial-gradient(ellipse at 85% 20%,#b2cab735,transparent 55%),var(--canvas); }

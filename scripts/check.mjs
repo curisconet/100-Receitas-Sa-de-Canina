@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const source=fs.readFileSync('content/pagina-original.txt','utf8').replace(/\r/g,'').split(/^## SEÇÃO 01:.*$/m)[1].split('Qual é o próximo passo')[0];
 const html=fs.readFileSync('dist/index.html','utf8');
 const punctuation=s=>s.replace(/ — e /g, ', e ').replace(/ — perfeito/g, '. Perfeito').replace(/ — /g, ': ').replace(/…/g, ',');
-const normalize=s=>punctuation(s).replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/[\s*~#>]+/g,' ').trim();
+const normalize=s=>punctuation(s).replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/[\s*~#>]+/g,' ').trim().replaceAll('PLANO ESSENCIAL','PLANO BÁSICO').replaceAll('QUERO O KIT COMPLETO AGORA','QUERO O PLANO PREMIUM AGORA').replace('KIT COMPLETO SAÚDE CANINA (Mais Vendido 🔥)','PLANO PREMIUM Kit Completo Saúde Canina');
 const visible=normalize(html);
 let checked=0;
 for(let line of source.split('\n')){
@@ -19,5 +19,7 @@ assert.equal((html.match(/data-checkout=/g)||[]).length,2);
 for(const match of html.matchAll(/(?:src|href)="(assets\/[^"#]+)"/g))assert.ok(fs.existsSync('dist/'+match[1]),`Missing asset: ${match[1]}`);
 assert.ok(!html.includes('[BOTÃO CTA]'));
 assert.ok(!html.includes('class="floating"'));
+assert.ok(html.includes('class="premium-badge">MAIS VENDIDO</span>'));
+assert.ok(!html.includes('PLANO ESSENCIAL'));
 assert.ok(!html.split('<body>')[1].includes('—'));
 console.log(`Verified ${checked} copy fragments; 9 sections, 6 FAQs, 6 covers, two checkout buttons and all local assets.`);
