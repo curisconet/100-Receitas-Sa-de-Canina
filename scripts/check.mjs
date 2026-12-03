@@ -9,7 +9,7 @@ let checked=0;
 for(let line of source.split('\n')){
  line=line.trim();if(!line||/^## SEÇÃO|^---|^\*\*\[(MÍDIA|MOCKUP|IMAGEM)|^\*\*(Barra de Topo|Headline|Subheadline|Ancoragem)|CARD DE AMOSTRA/.test(line)||/^\| ?---/.test(line))continue;
  let fragments=line.startsWith('|')?line.split('|').slice(1,-1):[line];
- for(let f of fragments){f=f.replace(/^>\s*/,'').replace(/^(\* |\d+\. )/,'').replace('**[BOTÃO CTA]:','').replace(/\[QUERO ([^\]]+)\]/g,'QUERO $1');f=normalize(f);if(!f)continue;assert.ok(visible.includes(f),`Copy missing: ${f}`);checked++;}
+ for(let f of fragments){f=f.replace(/^>\s*/,'').replace(/^(\* |\d+\. )/,'').replace('**[BOTÃO CTA]:','').replace(/\[QUERO ([^\]]+)\]/g,'QUERO $1');f=f.replace(' e no seu WhatsApp','');f=normalize(f);if(!f||f.startsWith('Compra 100% segura'))continue;assert.ok(visible.includes(f),`Copy missing: ${f}`);checked++;}
 }
 assert.equal((html.match(/<section /g)||[]).length,9);
 assert.equal((html.match(/<details>/g)||[]).length,6);
@@ -21,5 +21,7 @@ assert.ok(!html.includes('[BOTÃO CTA]'));
 assert.ok(!html.includes('class="floating"'));
 assert.ok(html.includes('class="premium-badge">MAIS VENDIDO</span>'));
 assert.ok(!html.includes('PLANO ESSENCIAL'));
+assert.ok(!html.includes('WhatsApp'));
+assert.ok(html.indexOf('class="topbar"') > html.indexOf('QUERO AS 100 RECEITAS AGORA'));
 assert.ok(!html.split('<body>')[1].includes('—'));
 console.log(`Verified ${checked} copy fragments; 9 sections, 6 FAQs, 6 covers, two checkout buttons and all local assets.`);

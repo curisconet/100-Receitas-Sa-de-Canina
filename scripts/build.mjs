@@ -5,7 +5,7 @@ const source=fs.readFileSync('content/pagina-original.txt','utf8').replace(/\r/g
 const sections=source.split(/^## SEÇÃO \d+:.*$/m).slice(1).map(s=>s.split('Qual é o próximo passo')[0].trim());
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const punctuation=s=>s.replace(/ — e /g, ', e ').replace(/ — perfeito/g, '. Perfeito').replace(/ — /g, ': ').replace(/…/g, ',');
-const inline=s=>esc(punctuation(s)).replace(/~~(.*?)~~/g,'<del>$1</del>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+const inline=s=>esc(punctuation(s).replace(' e no seu WhatsApp','')).replace(/~~(.*?)~~/g,'<del>$1</del>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
 const icons={bowl:'<path d="M3 10h18c0 6-4 10-9 10S3 16 3 10Z"/><path d="M8 3v3m4-4v4m4-3v3"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3m3 0h3"/>',alert:'<path d="m12 3 10 18H2Z"/><path d="M12 9v5m0 3v1"/>',pot:'<path d="M5 8h14v11H5Zm-3 3h3m14 0h3M4 5h16M10 3h4"/>',swap:'<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>',tag:'<path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="7" cy="7" r="1"/>',cake:'<path d="M4 12h16v9H4Zm0 4c3 3 5-3 8 0s5-3 8 0M8 12V8m8 4V8m-4 4V5"/><path d="m12 2-1 2h2Z"/>'};
 const icon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.bowl}</svg>`;
 const brand=`<div class="brand">${icon('bowl')}<span>100 RECEITAS<br>SAÚDE CANINA</span></div>`;
@@ -38,13 +38,13 @@ const tableRows=sections[5].split('\n').filter(l=>l.startsWith('|')).filter(l=>!
 const plans=`<div class="plans">${[0,1].map(i=>`<article class="plan ${i?'featured':''}">${i?'<span class="premium-badge">MAIS VENDIDO</span>':''}<h3>${i?'PLANO PREMIUM<span class="plan-subtitle">Kit Completo Saúde Canina</span>':'PLANO BÁSICO'}</h3><p>${inline(tableRows[1][i])}</p><ul>${tableRows.slice(2,-2).filter(row=>row[i]).map(row=>`<li>${inline(row[i])}</li>`).join('')}</ul><p class="price">${inline(tableRows.at(-2)[i])}</p>${cta(i?'QUERO O PLANO PREMIUM AGORA':'QUERO O PLANO BÁSICO',i?'completo':'essencial')}</article>`).join('')}</div>`;
 const faq=sections[7].split(/(?=^\*\*\d+\. )/m).filter(s=>/^\*\*\d/.test(s)).map(s=>{const [q,...a]=s.trim().split('\n');return `<details><summary>${inline(q.replace(/^\*\*|\*\*$/g,''))}</summary>${render(a.join('\n').replace(/---/g,''))}</details>`;}).join('');
 const topbar=sections[0].match(/^✓.*$/m)[0];
-let hero=sections[0].replace(topbar,'');
+let hero=sections[0].replace(topbar,'').replace('*Compra 100% segura · Receba na hora no seu e-mail e WhatsApp*','');
 const [heroBefore,heroAfter]=hero.split(/^\*\*\[MÍDIA PRINCIPAL\].*$/m);
 const section=(content,cls='',id='')=>`<section class="${cls}" ${id?`id="${id}"`:''}><div class="wrap">${content}</div></section>`;
 const head=title=>`<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1E3F32"><title>${title}</title><meta name="description" content="Guia Visual 100 Receitas Saúde Canina. Receitas caseiras com até 4 ingredientes, fichas visuais e seis ferramentas práticas para a rotina."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/refinement.css"></head><body>`;
 let html=head('100 Receitas Saúde Canina — Guia Visual');
-html+=`<div class="topbar">${topbar}</div><main>`;
-html+=section(brand+render(heroBefore)+`<figure class="hero-photo"><img src="assets/hero.png" alt="Mockup ilustrativo do guia no celular, com ingredientes na bancada e cachorro junto à tigela" width="1536" height="1024" fetchpriority="high"></figure>`+render(heroAfter),'hero');
+html+=`<main>`;
+html+=section(brand+render(heroBefore)+`<figure class="hero-photo"><img src="assets/hero.png" alt="Mockup ilustrativo do guia no celular, com ingredientes na bancada e cachorro junto à tigela" width="1536" height="1024" fetchpriority="high"></figure>`+render(heroAfter)+`<div class="topbar">${topbar}</div>`,'hero');
 const sampleStart=sections[1].split(/^>/m)[0];
 const sampleEnd=sections[1].slice(sections[1].indexOf('Viu só?'));
 html+=section('<div class="section-rule"></div>'+render(sampleStart)+recipe+render(sampleEnd),'sample');
