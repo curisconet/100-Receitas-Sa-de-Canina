@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync('content/pagina-original.txt','utf8').replace(/\r/g,'').split(/^## SEÇÃO 01:.*$/m)[1].split('Qual é o próximo passo')[0];
+const html=fs.readFileSync('dist/index.html','utf8');
+const normalize=s=>s.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/[\s*~#>]+/g,' ').trim();
+const visible=normalize(html);
+let checked=0;
+for(let line of source.split('\n')){
+ line=line.trim();if(!line||/^## SEÇÃO|^---|^\*\*\[(MÍDIA|MOCKUP|IMAGEM)|^\*\*(Barra de Topo|Headline|Subheadline|Ancoragem)|CARD DE AMOSTRA/.test(line)||/^\| ?---/.test(line))continue;
+ let fragments=line.startsWith('|')?line.split('|').slice(1,-1):[line];
+ for(let f of fragments){f=f.replace(/^>\s*/,'').replace(/^(\* |\d+\. )/,'').replace('**[BOTÃO CTA]:','').replace(/\[QUERO ([^\]]+)\]/g,'QUERO $1');f=normalize(f);if(!f)continue;assert.ok(visible.includes(f),`Copy missing: ${f}`);checked++;}
+}
+assert.equal((html.match(/<section /g)||[]).length,9);
+assert.equal((html.match(/<details>/g)||[]).length,6);
+assert.equal((html.match(/class="cover"/g)||[]).length,6);
+assert.equal((html.match(/<h1>/g)||[]).length,1);
+assert.equal((html.match(/data-checkout=/g)||[]).length,2);
+for(const match of html.matchAll(/(?:src|href)="(assets\/[^"#]+)"/g))assert.ok(fs.existsSync('dist/'+match[1]),`Missing asset: ${match[1]}`);
+assert.ok(!html.includes('[BOTÃO CTA]'));
+console.log(`Verified ${checked} copy fragments; 9 sections, 6 FAQs, 6 covers, two checkout buttons and all local assets.`);
