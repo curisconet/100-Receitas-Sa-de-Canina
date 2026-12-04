@@ -57,7 +57,7 @@ const productIntro=sections[4].split('### E garantindo')[0];
 const bonusHeading=sections[4].match(/^### E garantindo.*$/m)[0];
 html+=section(render(productIntro.split('**[MOCKUP')[0])+book+render(productIntro.slice(productIntro.indexOf('####')))+render(bonusHeading)+bonusGrid,'deliverables');
 html+=section(render(sections[5].split('|')[0])+plans,'dark','planos');
-html+=section('<div class="guarantee"><img class="guarantee-seal" src="assets/selo-garantia-30-dias.png" alt="Garantia de 30 dias incondicional" width="1254" height="1254" loading="lazy" decoding="async">'+render(sections[6])+'</div>','guarantee-section');
+html+=section('<div class="guarantee"><img class="guarantee-seal" src="assets/selo-garantia-30-dias.png" alt="Garantia de 30 dias incondicional" width="1254" height="1254" loading="lazy" decoding="async">'+render(sections[6].replace('**[BOTÃO CTA]: SIM! QUERO TESTAR POR 30 DIAS SEM RISCO**',''))+'</div>','guarantee-section');
 html+=section('<h2>Perguntas frequentes</h2>'+faq,'faq');
 html+=section(image('beagle-secao-final.png','Beagle lambendo o focinho ao lado da tigela','final-photo closing-beagle')+render(sections[8]).replace('href="#planos"','href="#planos"'),'closing');
 html+=`</main><footer class="footer">${brand}<p>© 2026 · 100 Receitas Saúde Canina</p></footer><script src="assets/app.js"></script></body></html>`;
