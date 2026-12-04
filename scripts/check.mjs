@@ -26,4 +26,4 @@ assert.ok(html.indexOf('class="topbar"') > html.indexOf('QUERO AS 100 RECEITAS A
 assert.ok(!html.split('<body>')[1].includes('—'));
 console.log(`Verified ${checked} copy fragments; 9 sections, 6 FAQs, 6 bonus mockups, two checkout buttons and all local assets.`);
 
-assert.equal((html.match(/src="assets\/mockup-kit-completo-v1.png"/g)||[]).length,2);
+assert.equal((html.match(/src="assets\/mockup-kit-completo-v1.png"/g)||[]).length,1);
