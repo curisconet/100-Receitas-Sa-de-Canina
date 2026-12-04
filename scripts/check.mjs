@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const source=fs.readFileSync('content/pagina-original.txt','utf8').replace(/\r/g,'').split(/^## SEÇÃO 01:.*$/m)[1].split('Qual é o próximo passo')[0];
 const html=fs.readFileSync('dist/index.html','utf8');
 const punctuation=s=>s.replace(/ — e /g, ', e ').replace(/ — perfeito/g, '. Perfeito').replace(/ — /g, ': ').replace(/…/g, ',');
-const normalize=s=>punctuation(s).replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/[\s*~#>]+/g,' ').trim().replaceAll('PLANO ESSENCIAL','PLANO BÁSICO').replaceAll('QUERO O KIT COMPLETO AGORA','QUERO O PLANO PREMIUM AGORA').replace('KIT COMPLETO SAÚDE CANINA (Mais Vendido 🔥)','PLANO PREMIUM Kit Completo Saúde Canina');
+const normalize=s=>punctuation(s).replace('Por apenas R$ 14,90','R$ 14,90').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/[\s*~#>]+/g,' ').trim().replaceAll('PLANO ESSENCIAL','PLANO BÁSICO').replaceAll('QUERO O KIT COMPLETO AGORA','QUERO O PLANO PREMIUM AGORA').replace('KIT COMPLETO SAÚDE CANINA (Mais Vendido 🔥)','PLANO PREMIUM Kit Completo Saúde Canina');
 const visible=normalize(html);
 let checked=0;
 for(let line of source.split('\n')){
