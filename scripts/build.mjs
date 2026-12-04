@@ -59,7 +59,7 @@ html+=section(render(productIntro.split('**[MOCKUP')[0])+book+render(productIntr
 html+=section(render(sections[5].split('|')[0])+plans,'dark','planos');
 html+=section('<div class="guarantee"><img class="guarantee-seal" src="assets/selo-garantia-30-dias.png" alt="Garantia de 30 dias incondicional" width="1254" height="1254" loading="lazy" decoding="async">'+render(sections[6])+'</div>','guarantee-section');
 html+=section('<h2>Perguntas frequentes</h2>'+faq,'faq');
-html+=section(image('final.png','Imagem ilustrativa de cachorro feliz junto a uma tigela limpa','final-photo')+render(sections[8]).replace('href="#planos"','href="#planos"'),'closing');
+html+=section(image('beagle-secao-final.png','Beagle lambendo o focinho ao lado da tigela','final-photo closing-beagle')+render(sections[8]).replace('href="#planos"','href="#planos"'),'closing');
 html+=`</main><footer class="footer">${brand}<p>© 2026 · 100 Receitas Saúde Canina</p></footer><script src="assets/app.js"></script></body></html>`;
 fs.mkdirSync('dist',{recursive:true});fs.mkdirSync('dist/assets',{recursive:true});for(const file of fs.readdirSync('assets'))fs.copyFileSync('assets/'+file,'dist/assets/'+file);fs.writeFileSync('dist/index.html',html);
 const colors=[['Canvas','#FAF8F5'],['Cards','#FFFFFF'],['Borda','#E6E2D8'],['Floresta','#1E3F32'],['Terracota','#D97736'],['Ação','#24824E'],['Alerta','#C83E37'],['Texto','#1C2420'],['Legendas','#5C6661']];
