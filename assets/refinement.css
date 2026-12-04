@@ -109,3 +109,5 @@ section { padding: 88px 24px; }
 .hero-photo.kit-mockup img, .product-book img { border-radius: 0; }
 
 .guarantee-seal { display: block; width: min(240px, 80%); height: auto; margin: 0 auto 32px; object-fit: contain; }
+
+.basic-mockup { display: block; width: min(220px, 100%); height: auto; object-fit: contain; margin: 24px auto; }
