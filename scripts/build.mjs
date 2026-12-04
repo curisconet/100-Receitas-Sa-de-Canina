@@ -41,6 +41,7 @@ const plans=`<div class="plans">${[0,1].map(i=>`<article class="plan ${i?'featur
 const faq=sections[7].split(/(?=^\*\*\d+\. )/m).filter(s=>/^\*\*\d/.test(s)).map(s=>{const [q,...a]=s.trim().split('\n');return `<details><summary>${inline(q.replace(/^\*\*|\*\*$/g,''))}</summary>${render(a.join('\n').replace(/---/g,''))}</details>`;}).join('');
 const topbar=sections[0].match(/^✓.*$/m)[0];
 let hero=sections[0].replace(topbar,'').replace('*Compra 100% segura · Receba na hora no seu e-mail e WhatsApp*','');
+hero=hero.replace("De ~~R$ 97,00~~ por apenas **R$ 14,90** (ou **R$ 27,90** no Kit Completo)",'').replace("Menos que um pacote de petisco industrializado. Pagamento único. Acesso vitalício.",'');
 const [heroBefore,heroAfter]=hero.split(/^\*\*\[MÍDIA PRINCIPAL\].*$/m);
 const section=(content,cls='',id='')=>`<section class="${cls}" ${id?`id="${id}"`:''}><div class="wrap">${content}</div></section>`;
 const head=title=>`<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1E3F32"><title>${title}</title><meta name="description" content="Guia Visual 100 Receitas Saúde Canina. Receitas caseiras com até 4 ingredientes, fichas visuais e seis ferramentas práticas para a rotina."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/refinement.css"></head><body>`;

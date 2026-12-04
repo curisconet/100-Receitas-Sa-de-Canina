@@ -7,7 +7,7 @@ const normalize=s=>punctuation(s).replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').
 const visible=normalize(html);
 let checked=0;
 for(let line of source.split('\n')){
- line=line.trim();if(!line||/^## SEÇÃO|^---|^\*\*\[(MÍDIA|MOCKUP|IMAGEM)|^\*\*(Barra de Topo|Headline|Subheadline|Ancoragem)|CARD DE AMOSTRA/.test(line)||/^\| ?---/.test(line))continue;
+ line=line.trim();if(["De ~~R$ 97,00~~ por apenas **R$ 14,90** (ou **R$ 27,90** no Kit Completo)","Menos que um pacote de petisco industrializado. Pagamento único. Acesso vitalício."].includes(line))continue;if(!line||/^## SEÇÃO|^---|^\*\*\[(MÍDIA|MOCKUP|IMAGEM)|^\*\*(Barra de Topo|Headline|Subheadline|Ancoragem)|CARD DE AMOSTRA/.test(line)||/^\| ?---/.test(line))continue;
  let fragments=line.startsWith('|')?line.split('|').slice(1,-1):[line];
  for(let f of fragments){f=f.replace(/^>\s*/,'').replace(/^(\* |\d+\. )/,'').replace('**[BOTÃO CTA]:','').replace(/\[QUERO ([^\]]+)\]/g,'QUERO $1');f=f.replace(' e no seu WhatsApp','');f=normalize(f);if(!f||f.startsWith('Compra 100% segura'))continue;assert.ok(visible.includes(f),`Copy missing: ${f}`);checked++;}
 }
