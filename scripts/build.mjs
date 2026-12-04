@@ -57,7 +57,7 @@ const productIntro=sections[4].split('### E garantindo')[0];
 const bonusHeading=sections[4].match(/^### E garantindo.*$/m)[0];
 html+=section(render(productIntro.split('**[MOCKUP')[0])+book+render(productIntro.slice(productIntro.indexOf('####')))+render(bonusHeading)+bonusGrid,'deliverables');
 html+=section(render(sections[5].split('|')[0])+plans,'dark','planos');
-html+=section('<div class="guarantee"><div class="seal"><b>30</b>DIAS DE GARANTIA</div>'+render(sections[6])+'</div>','guarantee-section');
+html+=section('<div class="guarantee"><img class="guarantee-seal" src="assets/selo-garantia-30-dias.png" alt="Garantia de 30 dias incondicional" width="1254" height="1254" loading="lazy" decoding="async">'+render(sections[6])+'</div>','guarantee-section');
 html+=section('<h2>Perguntas frequentes</h2>'+faq,'faq');
 html+=section(image('final.png','Imagem ilustrativa de cachorro feliz junto a uma tigela limpa','final-photo')+render(sections[8]).replace('href="#planos"','href="#planos"'),'closing');
 html+=`</main><footer class="footer">${brand}<p>© 2026 · 100 Receitas Saúde Canina</p></footer><script src="assets/app.js"></script></body></html>`;

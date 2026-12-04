@@ -107,3 +107,5 @@ section { padding: 88px 24px; }
 /* Mockups livres, integrados ao fundo da página. */
 .hero-photo.kit-mockup, .product-book { padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
 .hero-photo.kit-mockup img, .product-book img { border-radius: 0; }
+
+.guarantee-seal { display: block; width: min(240px, 80%); height: auto; margin: 0 auto 32px; object-fit: contain; }
