@@ -13,7 +13,7 @@ for(let line of source.split('\n')){
 }
 assert.equal((html.match(/<section /g)||[]).length,9);
 assert.equal((html.match(/<details>/g)||[]).length,6);
-assert.equal((html.match(/class="cover"/g)||[]).length,6);
+assert.equal((html.match(/class="bonus-mockup"/g)||[]).length,6);
 assert.equal((html.match(/<h1>/g)||[]).length,1);
 assert.equal((html.match(/data-checkout=/g)||[]).length,2);
 for(const match of html.matchAll(/(?:src|href)="(assets\/[^"#]+)"/g))assert.ok(fs.existsSync('dist/'+match[1]),`Missing asset: ${match[1]}`);
@@ -24,4 +24,6 @@ assert.ok(!html.includes('PLANO ESSENCIAL'));
 assert.ok(!html.includes('WhatsApp'));
 assert.ok(html.indexOf('class="topbar"') > html.indexOf('QUERO AS 100 RECEITAS AGORA'));
 assert.ok(!html.split('<body>')[1].includes('—'));
-console.log(`Verified ${checked} copy fragments; 9 sections, 6 FAQs, 6 covers, two checkout buttons and all local assets.`);
+console.log(`Verified ${checked} copy fragments; 9 sections, 6 FAQs, 6 bonus mockups, two checkout buttons and all local assets.`);
+
+assert.equal((html.match(/src="assets\/mockup-kit-completo-v1.png"/g)||[]).length,2);

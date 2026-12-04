@@ -24,7 +24,7 @@ function render(text){
  }flushP();flushL();return out;
 }
 const image=(file,alt,cls='')=>`<img class="${cls}" src="assets/${file}" alt="${alt}" width="1536" height="1024" loading="lazy" decoding="async">`;
-const book=`<figure class="product-book"><img src="assets/capa-guia.png" alt="Capa do Guia Visual 100 Receitas Saúde Canina" width="1035" height="1520" loading="lazy" decoding="async"></figure>`;
+const book=`<figure class="product-book"><img src="assets/mockup-00-guia-principal-v1.png" alt="Mockup do Guia Visual 100 Receitas Saúde Canina" width="1024" height="1536" loading="lazy" decoding="async"></figure>`;
 const sample=sections[1].split('\n').filter(l=>l.startsWith('>')).map(l=>l.replace(/^> ?/,'')).filter(l=>l.trim()&&!l.includes('[CARD DE AMOSTRA')).join('\n');
 const sampleLines=sample.split('\n');
 const recipe=`<article class="recipe"><div class="tags"><span class="tag">10 MIN</span><span class="tag">3 INGREDIENTES</span></div><h3>${inline(sampleLines[0])}</h3>${image('hero.png','Preparação ilustrativa de bolinhos com frango e cenoura')}${render(sampleLines.slice(1).join('\n'))}</article>`;
@@ -33,9 +33,11 @@ const accents=['#1E3F32','#C83E37','#5C6661','#1E3F32','#5C6661','#1E3F32'];
 const bonusTitles=['Guia da Mistura Sem Susto','Cartaz Vermelho','Guia de Sobras Seguras','Tabela de Trocas Rápidas','Pote Pronto + Planner','Comemoração & Sorvetes'];
 const bonusIcons=['calendar','alert','pot','swap','tag','cake'];
 const cover=(i)=>`<div class="cover" style="--accent:${accents[i]}"><span class="tag">BÔNUS ${String(i+1).padStart(2,'0')}</span>${icon(bonusIcons[i])}<b>${bonusTitles[i]}</b><small>100 RECEITAS<br>SAÚDE CANINA</small></div>`;
-const bonusGrid=`<div class="bonuses">${bonusParts.map((b,i)=>{const [title,...rest]=b.split('\n');return `<article class="bonus">${cover(i)}<h3>${inline('🎁 '+title.replace(/\*\*:?$/,''))}</h3>${render(rest.join('\n'))}</article>`;}).join('')}</div>`;
+const bonusMockups=["mockup-01-mistura-sem-susto-v1.png","mockup-02-cartaz-vermelho-v1.png","mockup-03-sobras-seguras-v1.png","mockup-04-trocas-rapidas-v1.png","mockup-05-pote-pronto-v1.png","mockup-06-comemoracao-sorvetes-v1.png"];
+const bonusMockup=i=>`<img class="bonus-mockup" src="assets/${bonusMockups[i]}" alt="Mockup do bônus ${i+1}: ${bonusTitles[i]}" width="1024" height="1536" loading="lazy" decoding="async">`;
+const bonusGrid=`<div class="bonuses">${bonusParts.map((b,i)=>{const [title,...rest]=b.split('\n');return `<article class="bonus">${bonusMockup(i)}<h3>${inline('🎁 '+title.replace(/\*\*:?$/,''))}</h3>${render(rest.join('\n'))}</article>`;}).join('')}</div>`;
 const tableRows=sections[5].split('\n').filter(l=>l.startsWith('|')).filter(l=>!l.includes('---')).map(l=>l.split('|').slice(1,-1).map(v=>v.trim()));
-const plans=`<div class="plans">${[0,1].map(i=>`<article class="plan ${i?'featured':''}">${i?'<span class="premium-badge">MAIS VENDIDO</span>':''}<h3>${i?'PLANO PREMIUM<span class="plan-subtitle">Kit Completo Saúde Canina</span>':'PLANO BÁSICO'}</h3><p>${inline(tableRows[1][i])}</p><ul>${tableRows.slice(2,-2).filter(row=>row[i]).map(row=>`<li>${inline(row[i])}</li>`).join('')}</ul><p class="price">${inline(tableRows.at(-2)[i])}</p>${cta(i?'QUERO O PLANO PREMIUM AGORA':'QUERO O PLANO BÁSICO',i?'completo':'essencial')}</article>`).join('')}</div>`;
+const plans=`<div class="plans">${[0,1].map(i=>`<article class="plan ${i?'featured':''}">${i?'<span class="premium-badge">MAIS VENDIDO</span>':''}<h3>${i?'PLANO PREMIUM<span class="plan-subtitle">Kit Completo Saúde Canina</span>':'PLANO BÁSICO'}</h3><p>${inline(tableRows[1][i])}</p>${i?image('mockup-kit-completo-v1.png','Kit Completo Saúde Canina com o guia principal e os seis bônus','premium-mockup'):''}<ul>${tableRows.slice(2,-2).filter(row=>row[i]).map(row=>`<li>${inline(row[i])}</li>`).join('')}</ul><p class="price">${inline(tableRows.at(-2)[i])}</p>${cta(i?'QUERO O PLANO PREMIUM AGORA':'QUERO O PLANO BÁSICO',i?'completo':'essencial')}</article>`).join('')}</div>`;
 const faq=sections[7].split(/(?=^\*\*\d+\. )/m).filter(s=>/^\*\*\d/.test(s)).map(s=>{const [q,...a]=s.trim().split('\n');return `<details><summary>${inline(q.replace(/^\*\*|\*\*$/g,''))}</summary>${render(a.join('\n').replace(/---/g,''))}</details>`;}).join('');
 const topbar=sections[0].match(/^✓.*$/m)[0];
 let hero=sections[0].replace(topbar,'').replace('*Compra 100% segura · Receba na hora no seu e-mail e WhatsApp*','');
@@ -44,7 +46,7 @@ const section=(content,cls='',id='')=>`<section class="${cls}" ${id?`id="${id}"`
 const head=title=>`<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1E3F32"><title>${title}</title><meta name="description" content="Guia Visual 100 Receitas Saúde Canina. Receitas caseiras com até 4 ingredientes, fichas visuais e seis ferramentas práticas para a rotina."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/refinement.css"></head><body>`;
 let html=head('100 Receitas Saúde Canina — Guia Visual');
 html+=`<main>`;
-html+=section(brand+render(heroBefore)+`<figure class="hero-photo"><img src="assets/hero.png" alt="Mockup ilustrativo do guia no celular, com ingredientes na bancada e cachorro junto à tigela" width="1536" height="1024" fetchpriority="high"></figure>`+render(heroAfter)+`<div class="topbar">${topbar}</div>`,'hero');
+html+=section(brand+render(heroBefore)+`<figure class="hero-photo kit-mockup"><img src="assets/mockup-kit-completo-v1.png" alt="Mockup do Kit Completo Saúde Canina com guia visual e seis bônus" width="1536" height="1024" fetchpriority="high"></figure>`+render(heroAfter)+`<div class="topbar">${topbar}</div>`,'hero');
 const sampleStart=sections[1].split(/^>/m)[0];
 const sampleEnd=sections[1].slice(sections[1].indexOf('Viu só?'));
 html+=section('<div class="section-rule"></div>'+render(sampleStart)+recipe+render(sampleEnd),'sample');
@@ -58,7 +60,7 @@ html+=section('<div class="guarantee"><div class="seal"><b>30</b>DIAS DE GARANTI
 html+=section('<h2>Perguntas frequentes</h2>'+faq,'faq');
 html+=section(image('final.png','Imagem ilustrativa de cachorro feliz junto a uma tigela limpa','final-photo')+render(sections[8]).replace('href="#planos"','href="#planos"'),'closing');
 html+=`</main><footer class="footer">${brand}<p>© 2026 · 100 Receitas Saúde Canina</p></footer><script src="assets/app.js"></script></body></html>`;
-fs.mkdirSync('dist',{recursive:true});fs.cpSync('assets','dist/assets',{recursive:true});fs.writeFileSync('dist/index.html',html);
+fs.mkdirSync('dist',{recursive:true});fs.mkdirSync('dist/assets',{recursive:true});for(const file of fs.readdirSync('assets'))fs.copyFileSync('assets/'+file,'dist/assets/'+file);fs.writeFileSync('dist/index.html',html);
 const colors=[['Canvas','#FAF8F5'],['Cards','#FFFFFF'],['Borda','#E6E2D8'],['Floresta','#1E3F32'],['Terracota','#D97736'],['Ação','#24824E'],['Alerta','#C83E37'],['Texto','#1C2420'],['Legendas','#5C6661']];
 const swatches=`<div class="swatches">${colors.map(([name,hex])=>`<article class="swatch"><div style="background:${hex}"></div><p><strong>${name}</strong><br>${hex}</p></article>`).join('')}</div>`;
 let guide=head('Identidade visual — Saúde Canina');

@@ -97,3 +97,9 @@ section { padding: 88px 24px; }
   .faq summary { padding-left: 18px; padding-right: 42px; }
 }
 @media print { .recipe { box-shadow: none; background: white; border: 0; padding: 0; } }
+
+/* Mockups fornecidos do guia e dos seis bônus. Sem cortes nas capas. */
+.hero-photo.kit-mockup { max-width: 900px; }
+.hero-photo.kit-mockup img { aspect-ratio: 3 / 2; object-fit: contain; }
+.bonus-mockup { width: 100%; max-width: 260px; aspect-ratio: 2 / 3; height: auto; object-fit: contain; margin: 0 auto 24px; border-radius: 18px; }
+.premium-mockup { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; margin: 24px auto; border-radius: 16px; }
