@@ -27,7 +27,7 @@ const image=(file,alt,cls='')=>`<img class="${cls}" src="assets/${file}" alt="${
 const book=`<figure class="product-book"><img src="assets/mockup-00-guia-principal-v1.png" alt="Mockup do Guia Visual 100 Receitas Saúde Canina" width="1024" height="1536" loading="lazy" decoding="async"></figure>`;
 const sample=sections[1].split('\n').filter(l=>l.startsWith('>')).map(l=>l.replace(/^> ?/,'')).filter(l=>l.trim()&&!l.includes('[CARD DE AMOSTRA')).join('\n');
 const sampleLines=sample.split('\n');
-const recipe=`<article class="recipe"><div class="tags"><span class="tag">10 MIN</span><span class="tag">3 INGREDIENTES</span></div><h3>${inline(sampleLines[0])}</h3>${image('hero.png','Preparação ilustrativa de bolinhos com frango e cenoura')}${render(sampleLines.slice(1).join('\n'))}</article>`;
+const recipe=`<article class="recipe"><div class="tags"><span class="tag">10 MIN</span><span class="tag">3 INGREDIENTES</span></div><h3>${inline(sampleLines[0])}</h3>${image('receita-bolinho-demonstracao.png','Demonstração do preparo de bolinhos de frango com cenoura no celular','recipe-demo-photo')}${render(sampleLines.slice(1).join('\n'))}</article>`;
 const bonusParts=sections[4].split(/\* \*\*🎁 /).slice(1);
 const accents=['#1E3F32','#C83E37','#5C6661','#1E3F32','#5C6661','#1E3F32'];
 const bonusTitles=['Guia da Mistura Sem Susto','Cartaz Vermelho','Guia de Sobras Seguras','Tabela de Trocas Rápidas','Pote Pronto + Planner','Comemoração & Sorvetes'];

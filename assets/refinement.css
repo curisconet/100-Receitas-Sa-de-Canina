@@ -137,3 +137,5 @@ section { padding: 88px 24px; }
 .problem-message { margin: 48px auto 0; max-width: 780px; text-align: center; }
 .problem-message h2 { color: var(--forest); font-size: clamp(28px, 4vw, 42px); font-weight: 900; line-height: 1.2; margin-bottom: 28px; }
 .problem-message p { margin: 22px auto; font-size: clamp(17px, 2vw, 20px); }
+
+.recipe img.recipe-demo-photo { aspect-ratio: 3 / 2; object-fit: contain; }
