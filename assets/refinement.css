@@ -139,3 +139,12 @@ section { padding: 88px 24px; }
 .problem-message p { margin: 22px auto; font-size: clamp(17px, 2vw, 20px); }
 
 .recipe img.recipe-demo-photo { aspect-ratio: 3 / 2; object-fit: contain; }
+
+.testimonials { background: #f0eee7; overflow: hidden; }
+.testimonial-eyebrow { color: var(--forest); font-weight: 800; font-size: 14px; letter-spacing: .08em; margin: 0 auto 16px; }
+.testimonial-window { overflow: hidden; margin: 36px auto 0; max-width: 100%; }
+.testimonial-track { display: flex; width: max-content; animation: testimonial-loop 140s linear infinite; }
+.testimonial-group { display: flex; gap: 20px; padding-right: 20px; flex-shrink: 0; }
+.testimonial-group img { width: clamp(240px, 65vw, 290px); height: auto; align-self: flex-start; border-radius: 22px; border: 1px solid #e6e2d8; }
+@keyframes testimonial-loop { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .testimonial-track { animation: none; } .testimonial-window { overflow-x: auto; } .testimonial-group[aria-hidden] { display: none; } }
