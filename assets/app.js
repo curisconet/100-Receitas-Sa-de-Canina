@@ -5,6 +5,19 @@ document.querySelectorAll('[data-checkout]').forEach(button => {
   if (destination) button.addEventListener('click', () => { window.location.assign(destination); });
 });
 
+const imageObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const img = entry.target;
+    if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+    img.src = img.dataset.src;
+    delete img.dataset.src; delete img.dataset.srcset;
+    imageObserver.unobserve(img);
+  }
+}, { rootMargin: '300px' });
+const observeImages = root => root.querySelectorAll('img[data-src]').forEach(img => imageObserver.observe(img));
+observeImages(document);
+
 // Carrosséis contínuos: toque nativo, arraste, teclado e pausa explícita.
 document.querySelectorAll('.problem-carousel').forEach(carousel => {
   const track = carousel.querySelector('.problem-track');
@@ -20,6 +33,7 @@ document.querySelectorAll('.problem-carousel').forEach(carousel => {
   });
   track.prepend(...cloneGroup());
   track.append(...cloneGroup());
+  observeImages(track);
   const measure = () => {
     const nextCycle = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
     position = nextCycle + (cycle ? ((track.scrollLeft % cycle) + cycle) % cycle : 0);
@@ -69,8 +83,12 @@ document.querySelectorAll('.problem-carousel').forEach(carousel => {
   track.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); move(e.key === 'ArrowLeft' ? -1 : 1); }
   });
-  let visible = false;
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(carousel);
+  let visible = false, animationFrame = 0;
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !animationFrame) { last = 0; animationFrame = requestAnimationFrame(animate); }
+    else if (!visible) { cancelAnimationFrame(animationFrame); animationFrame = 0; }
+  }).observe(carousel);
   const animate = now => {
     const delta = Math.min(now - (last || now), 50); last = now;
     if (visible && !document.hidden && !paused && !hover && !dragging && !focus && now > holdUntil && cycle) {
@@ -78,7 +96,6 @@ document.querySelectorAll('.problem-carousel').forEach(carousel => {
       if (position >= cycle * 2) position -= cycle;
       track.scrollLeft = position;
     }
-    requestAnimationFrame(animate);
+    animationFrame = visible ? requestAnimationFrame(animate) : 0;
   };
-  requestAnimationFrame(animate);
 });

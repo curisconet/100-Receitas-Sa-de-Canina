@@ -1,0 +1,652 @@
+{
+  "abertura-antes-depois.png": {
+    "width": 1448,
+    "height": 1086,
+    "originalBytes": 2415090,
+    "variants": [
+      {
+        "file": "abertura-antes-depois-w480.webp",
+        "width": 480,
+        "bytes": 39824
+      },
+      {
+        "file": "abertura-antes-depois-w800.webp",
+        "width": 800,
+        "bytes": 85164
+      },
+      {
+        "file": "abertura-antes-depois-w1200.webp",
+        "width": 1200,
+        "bytes": 153880
+      }
+    ]
+  },
+  "receita-bolinho-demonstracao.png": {
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2226657,
+    "variants": [
+      {
+        "file": "receita-bolinho-demonstracao-w480.webp",
+        "width": 480,
+        "bytes": 31168
+      },
+      {
+        "file": "receita-bolinho-demonstracao-w800.webp",
+        "width": 800,
+        "bytes": 67560
+      }
+    ]
+  },
+  "pagina-demonstrativa-01.png": {
+    "width": 1035,
+    "height": 1520,
+    "originalBytes": 2030673,
+    "variants": [
+      {
+        "file": "pagina-demonstrativa-01-w360.webp",
+        "width": 360,
+        "bytes": 48566
+      },
+      {
+        "file": "pagina-demonstrativa-01-w720.webp",
+        "width": 720,
+        "bytes": 124270
+      }
+    ]
+  },
+  "pagina-demonstrativa-02.png": {
+    "width": 1035,
+    "height": 1520,
+    "originalBytes": 2017148,
+    "variants": [
+      {
+        "file": "pagina-demonstrativa-02-w360.webp",
+        "width": 360,
+        "bytes": 48464
+      },
+      {
+        "file": "pagina-demonstrativa-02-w720.webp",
+        "width": 720,
+        "bytes": 127192
+      }
+    ]
+  },
+  "pagina-demonstrativa-03.png": {
+    "width": 1035,
+    "height": 1520,
+    "originalBytes": 2186889,
+    "variants": [
+      {
+        "file": "pagina-demonstrativa-03-w360.webp",
+        "width": 360,
+        "bytes": 49630
+      },
+      {
+        "file": "pagina-demonstrativa-03-w720.webp",
+        "width": 720,
+        "bytes": 136830
+      }
+    ]
+  },
+  "pagina-demonstrativa-04.png": {
+    "width": 1035,
+    "height": 1520,
+    "originalBytes": 2240268,
+    "variants": [
+      {
+        "file": "pagina-demonstrativa-04-w360.webp",
+        "width": 360,
+        "bytes": 51594
+      },
+      {
+        "file": "pagina-demonstrativa-04-w720.webp",
+        "width": 720,
+        "bytes": 139508
+      }
+    ]
+  },
+  "pagina-demonstrativa-05.png": {
+    "width": 1035,
+    "height": 1519,
+    "originalBytes": 2129572,
+    "variants": [
+      {
+        "file": "pagina-demonstrativa-05-w360.webp",
+        "width": 360,
+        "bytes": 43000
+      },
+      {
+        "file": "pagina-demonstrativa-05-w720.webp",
+        "width": 720,
+        "bytes": 114218
+      }
+    ]
+  },
+  "pagina-demonstrativa-06.png": {
+    "width": 1035,
+    "height": 1520,
+    "originalBytes": 2193557,
+    "variants": [
+      {
+        "file": "pagina-demonstrativa-06-w360.webp",
+        "width": 360,
+        "bytes": 50206
+      },
+      {
+        "file": "pagina-demonstrativa-06-w720.webp",
+        "width": 720,
+        "bytes": 140078
+      }
+    ]
+  },
+  "pagina-demonstrativa-07.png": {
+    "width": 1035,
+    "height": 1520,
+    "originalBytes": 2036025,
+    "variants": [
+      {
+        "file": "pagina-demonstrativa-07-w360.webp",
+        "width": 360,
+        "bytes": 46554
+      },
+      {
+        "file": "pagina-demonstrativa-07-w720.webp",
+        "width": 720,
+        "bytes": 122264
+      }
+    ]
+  },
+  "pagina-demonstrativa-08.png": {
+    "width": 1035,
+    "height": 1520,
+    "originalBytes": 2159791,
+    "variants": [
+      {
+        "file": "pagina-demonstrativa-08-w360.webp",
+        "width": 360,
+        "bytes": 52882
+      },
+      {
+        "file": "pagina-demonstrativa-08-w720.webp",
+        "width": 720,
+        "bytes": 135792
+      }
+    ]
+  },
+  "pagina-demonstrativa-09.png": {
+    "width": 1035,
+    "height": 1520,
+    "originalBytes": 2102160,
+    "variants": [
+      {
+        "file": "pagina-demonstrativa-09-w360.webp",
+        "width": 360,
+        "bytes": 44988
+      },
+      {
+        "file": "pagina-demonstrativa-09-w720.webp",
+        "width": 720,
+        "bytes": 120332
+      }
+    ]
+  },
+  "pagina-demonstrativa-10.png": {
+    "width": 1034,
+    "height": 1520,
+    "originalBytes": 2063495,
+    "variants": [
+      {
+        "file": "pagina-demonstrativa-10-w360.webp",
+        "width": 360,
+        "bytes": 47256
+      },
+      {
+        "file": "pagina-demonstrativa-10-w720.webp",
+        "width": 720,
+        "bytes": 121418
+      }
+    ]
+  },
+  "problema-cachorro-recusa-racao.webp": {
+    "width": 480,
+    "height": 480,
+    "originalBytes": 16908,
+    "variants": [
+      {
+        "file": "problema-cachorro-recusa-racao-w480.webp",
+        "width": 480,
+        "bytes": 17118
+      }
+    ]
+  },
+  "problema-coceira-constante.webp": {
+    "width": 480,
+    "height": 480,
+    "originalBytes": 21444,
+    "variants": [
+      {
+        "file": "problema-coceira-constante-w480.webp",
+        "width": 480,
+        "bytes": 23014
+      }
+    ]
+  },
+  "problema-pele-descamando.webp": {
+    "width": 480,
+    "height": 480,
+    "originalBytes": 29228,
+    "variants": [
+      {
+        "file": "problema-pele-descamando-w480.webp",
+        "width": 480,
+        "bytes": 31658
+      }
+    ]
+  },
+  "problema-fezes-moles.webp": {
+    "width": 480,
+    "height": 480,
+    "originalBytes": 19330,
+    "variants": [
+      {
+        "file": "problema-fezes-moles-w480.webp",
+        "width": 480,
+        "bytes": 20752
+      }
+    ]
+  },
+  "problema-vomito.webp": {
+    "width": 480,
+    "height": 480,
+    "originalBytes": 14742,
+    "variants": [
+      {
+        "file": "problema-vomito-w480.webp",
+        "width": 480,
+        "bytes": 15684
+      }
+    ]
+  },
+  "problema-queda-de-pelo.webp": {
+    "width": 480,
+    "height": 480,
+    "originalBytes": 24288,
+    "variants": [
+      {
+        "file": "problema-queda-de-pelo-w480.webp",
+        "width": 480,
+        "bytes": 26116
+      }
+    ]
+  },
+  "problema-lamber-pata.webp": {
+    "width": 480,
+    "height": 480,
+    "originalBytes": 28864,
+    "variants": [
+      {
+        "file": "problema-lamber-pata-w480.webp",
+        "width": 480,
+        "bytes": 31488
+      }
+    ]
+  },
+  "mockup-00-guia-principal-v1.png": {
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 2385587,
+    "variants": [
+      {
+        "file": "mockup-00-guia-principal-v1-w360.webp",
+        "width": 360,
+        "bytes": 49538
+      },
+      {
+        "file": "mockup-00-guia-principal-v1-w720.webp",
+        "width": 720,
+        "bytes": 132194
+      }
+    ]
+  },
+  "depoimento-01.png": {
+    "width": 941,
+    "height": 1672,
+    "originalBytes": 1678348,
+    "variants": [
+      {
+        "file": "depoimento-01-w360.webp",
+        "width": 360,
+        "bytes": 23842
+      },
+      {
+        "file": "depoimento-01-w720.webp",
+        "width": 720,
+        "bytes": 61010
+      }
+    ]
+  },
+  "depoimento-02.png": {
+    "width": 941,
+    "height": 1672,
+    "originalBytes": 1695424,
+    "variants": [
+      {
+        "file": "depoimento-02-w360.webp",
+        "width": 360,
+        "bytes": 29668
+      },
+      {
+        "file": "depoimento-02-w720.webp",
+        "width": 720,
+        "bytes": 73218
+      }
+    ]
+  },
+  "depoimento-03.png": {
+    "width": 941,
+    "height": 1672,
+    "originalBytes": 1662518,
+    "variants": [
+      {
+        "file": "depoimento-03-w360.webp",
+        "width": 360,
+        "bytes": 25180
+      },
+      {
+        "file": "depoimento-03-w720.webp",
+        "width": 720,
+        "bytes": 66014
+      }
+    ]
+  },
+  "depoimento-04.png": {
+    "width": 941,
+    "height": 1672,
+    "originalBytes": 1691528,
+    "variants": [
+      {
+        "file": "depoimento-04-w360.webp",
+        "width": 360,
+        "bytes": 23082
+      },
+      {
+        "file": "depoimento-04-w720.webp",
+        "width": 720,
+        "bytes": 61334
+      }
+    ]
+  },
+  "depoimento-05.png": {
+    "width": 941,
+    "height": 1672,
+    "originalBytes": 1652637,
+    "variants": [
+      {
+        "file": "depoimento-05-w360.webp",
+        "width": 360,
+        "bytes": 27558
+      },
+      {
+        "file": "depoimento-05-w720.webp",
+        "width": 720,
+        "bytes": 69746
+      }
+    ]
+  },
+  "depoimento-06.png": {
+    "width": 941,
+    "height": 1672,
+    "originalBytes": 1665980,
+    "variants": [
+      {
+        "file": "depoimento-06-w360.webp",
+        "width": 360,
+        "bytes": 25886
+      },
+      {
+        "file": "depoimento-06-w720.webp",
+        "width": 720,
+        "bytes": 66152
+      }
+    ]
+  },
+  "depoimento-07.png": {
+    "width": 941,
+    "height": 1672,
+    "originalBytes": 1661421,
+    "variants": [
+      {
+        "file": "depoimento-07-w360.webp",
+        "width": 360,
+        "bytes": 18636
+      },
+      {
+        "file": "depoimento-07-w720.webp",
+        "width": 720,
+        "bytes": 49522
+      }
+    ]
+  },
+  "depoimento-08.png": {
+    "width": 941,
+    "height": 1672,
+    "originalBytes": 1697903,
+    "variants": [
+      {
+        "file": "depoimento-08-w360.webp",
+        "width": 360,
+        "bytes": 21608
+      },
+      {
+        "file": "depoimento-08-w720.webp",
+        "width": 720,
+        "bytes": 57140
+      }
+    ]
+  },
+  "depoimento-09.png": {
+    "width": 941,
+    "height": 1672,
+    "originalBytes": 1661614,
+    "variants": [
+      {
+        "file": "depoimento-09-w360.webp",
+        "width": 360,
+        "bytes": 24610
+      },
+      {
+        "file": "depoimento-09-w720.webp",
+        "width": 720,
+        "bytes": 65024
+      }
+    ]
+  },
+  "depoimento-10.png": {
+    "width": 941,
+    "height": 1672,
+    "originalBytes": 1709834,
+    "variants": [
+      {
+        "file": "depoimento-10-w360.webp",
+        "width": 360,
+        "bytes": 24500
+      },
+      {
+        "file": "depoimento-10-w720.webp",
+        "width": 720,
+        "bytes": 65202
+      }
+    ]
+  },
+  "mockup-01-mistura-sem-susto-v1.png": {
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 2230983,
+    "variants": [
+      {
+        "file": "mockup-01-mistura-sem-susto-v1-w360.webp",
+        "width": 360,
+        "bytes": 43174
+      },
+      {
+        "file": "mockup-01-mistura-sem-susto-v1-w720.webp",
+        "width": 720,
+        "bytes": 117196
+      }
+    ]
+  },
+  "mockup-02-cartaz-vermelho-v1.png": {
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 2336413,
+    "variants": [
+      {
+        "file": "mockup-02-cartaz-vermelho-v1-w360.webp",
+        "width": 360,
+        "bytes": 55446
+      },
+      {
+        "file": "mockup-02-cartaz-vermelho-v1-w720.webp",
+        "width": 720,
+        "bytes": 143852
+      }
+    ]
+  },
+  "mockup-03-sobras-seguras-v1.png": {
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 2052488,
+    "variants": [
+      {
+        "file": "mockup-03-sobras-seguras-v1-w360.webp",
+        "width": 360,
+        "bytes": 49342
+      },
+      {
+        "file": "mockup-03-sobras-seguras-v1-w720.webp",
+        "width": 720,
+        "bytes": 126078
+      }
+    ]
+  },
+  "mockup-04-trocas-rapidas-v1.png": {
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 2342666,
+    "variants": [
+      {
+        "file": "mockup-04-trocas-rapidas-v1-w360.webp",
+        "width": 360,
+        "bytes": 52068
+      },
+      {
+        "file": "mockup-04-trocas-rapidas-v1-w720.webp",
+        "width": 720,
+        "bytes": 137756
+      }
+    ]
+  },
+  "mockup-05-pote-pronto-v1.png": {
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 2327997,
+    "variants": [
+      {
+        "file": "mockup-05-pote-pronto-v1-w360.webp",
+        "width": 360,
+        "bytes": 51188
+      },
+      {
+        "file": "mockup-05-pote-pronto-v1-w720.webp",
+        "width": 720,
+        "bytes": 136890
+      }
+    ]
+  },
+  "mockup-06-comemoracao-sorvetes-v1.png": {
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 2309941,
+    "variants": [
+      {
+        "file": "mockup-06-comemoracao-sorvetes-v1-w360.webp",
+        "width": 360,
+        "bytes": 50080
+      },
+      {
+        "file": "mockup-06-comemoracao-sorvetes-v1-w720.webp",
+        "width": 720,
+        "bytes": 133558
+      }
+    ]
+  },
+  "mockup-kit-completo-v1.png": {
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2594286,
+    "variants": [
+      {
+        "file": "mockup-kit-completo-v1-w360.webp",
+        "width": 360,
+        "bytes": 42072
+      },
+      {
+        "file": "mockup-kit-completo-v1-w720.webp",
+        "width": 720,
+        "bytes": 122778
+      }
+    ]
+  },
+  "selo-garantia-30-dias.png": {
+    "width": 1254,
+    "height": 1254,
+    "originalBytes": 1522958,
+    "variants": [
+      {
+        "file": "selo-garantia-30-dias-w480.webp",
+        "width": 480,
+        "bytes": 33828
+      },
+      {
+        "file": "selo-garantia-30-dias-w800.webp",
+        "width": 800,
+        "bytes": 64836
+      }
+    ]
+  },
+  "beagle-secao-final.png": {
+    "width": 1448,
+    "height": 1086,
+    "originalBytes": 2037458,
+    "variants": [
+      {
+        "file": "beagle-secao-final-w480.webp",
+        "width": 480,
+        "bytes": 17484
+      },
+      {
+        "file": "beagle-secao-final-w800.webp",
+        "width": 800,
+        "bytes": 35800
+      }
+    ]
+  },
+  "hero.png": {
+    "width": 1536,
+    "height": 1024,
+    "originalBytes": 2345429,
+    "variants": [
+      {
+        "file": "hero-w480.webp",
+        "width": 480,
+        "bytes": 29160
+      },
+      {
+        "file": "hero-w800.webp",
+        "width": 800,
+        "bytes": 62980
+      }
+    ]
+  }
+}

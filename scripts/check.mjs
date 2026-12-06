@@ -16,7 +16,7 @@ assert.equal((html.match(/<details>/g)||[]).length,6);
 assert.equal((html.match(/class="bonus-mockup"/g)||[]).length,6);
 assert.equal((html.match(/<h1>/g)||[]).length,1);
 assert.equal((html.match(/data-checkout=/g)||[]).length,2);
-for(const match of html.matchAll(/(?:src|href)="(assets\/[^"#]+)"/g))assert.ok(fs.existsSync('dist/'+match[1]),`Missing asset: ${match[1]}`);
+for(const match of html.matchAll(/(?:src|href)="(assets\/[^"#]+)"/g))assert.ok(fs.existsSync('dist/'+match[1].split('?')[0]),`Missing asset: ${match[1]}`);
 assert.ok(!html.includes('[BOTÃO CTA]'));
 assert.ok(!html.includes('class="floating"'));
 assert.ok(html.includes('class="premium-badge">MAIS VENDIDO</span>'));
@@ -26,4 +26,9 @@ assert.ok(html.indexOf('class="topbar"') > html.indexOf('QUERO AS 100 RECEITAS A
 assert.ok(!html.split('<body>')[1].includes('—'));
 console.log(`Verified ${checked} copy fragments; 11 sections, 6 FAQs, 6 bonus mockups, two checkout buttons and all local assets.`);
 
-assert.equal((html.match(/src="assets\/mockup-kit-completo-v1.png"/g)||[]).length,1);
+assert.equal((html.match(/src="assets\/mockup-kit-completo-v1-w720.webp"/g)||[]).length,1);
+
+for(const tag of html.matchAll(/<img\b[^>]*>/g)){assert.ok(/width="\d+"/.test(tag[0])&&/height="\d+"/.test(tag[0]),'Image dimensions missing');}
+assert.ok(!html.includes('fonts.googleapis.com'));
+assert.ok(html.includes('data-srcset='));
+assert.ok(html.includes('fetchpriority="high"'));

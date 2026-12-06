@@ -148,3 +148,6 @@ section { padding: 88px 24px; }
 .testimonial-group img { width: clamp(240px, 65vw, 290px); height: auto; align-self: flex-start; border-radius: 22px; border: 1px solid #e6e2d8; }
 @keyframes testimonial-loop { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .testimonial-track { animation: none; } .testimonial-window { overflow-x: auto; } .testimonial-group[aria-hidden] { display: none; } }
+
+.bonus { min-width: 0; max-width: 100%; }
+@media(max-width:700px){.bonuses{grid-template-columns:minmax(0,1fr)}}
