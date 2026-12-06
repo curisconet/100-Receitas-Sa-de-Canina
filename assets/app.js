@@ -1,5 +1,5 @@
-// Insira os destinos quando os produtos estiverem cadastrados.
-const CHECKOUTS = { essencial: '', completo: '' };
+// Checkouts das ofertas Básico e Premium.
+const CHECKOUTS = { essencial: 'https://checkout.wiven.com.br/checkout/cmxb685zr0aa801pr147wf859?offer=1PKRW0H', completo: 'https://checkout.wiven.com.br/checkout/cmx9qt0qt0c6t01ptdl2pxr41?offer=KQKGXLB' };
 document.querySelectorAll('[data-checkout]').forEach(button => {
   const destination = CHECKOUTS[button.dataset.checkout];
   if (destination) button.addEventListener('click', () => { window.location.assign(destination); });
