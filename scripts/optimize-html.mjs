@@ -10,7 +10,7 @@ export function optimizeHTML(html){
  html=html.replace(/<img\b[^>]*>/g,tag=>{
   const file=tag.match(/src="assets\/([^"]+)"/)?.[1], m=manifest[file];if(!m)return tag;
   const hero=file==='abertura-antes-depois.png';
-  const deferred=!hero;
+  const deferred=!hero && html.includes('assets/app.js');
   const sizes=hero?'(max-width: 700px) calc(100vw - 40px), 800px':file.startsWith('pagina-demonstrativa')?'(max-width: 460px) 78vw, 360px':file.startsWith('depoimento')?'(max-width: 460px) 65vw, 290px':/mockup-0/.test(file)?'340px':file.includes('kit-completo')?'420px':file.startsWith('problema')?'280px':'(max-width: 700px) calc(100vw - 80px), 560px';
   const fallback=m.variants.at(-1).file;
   const srcset=m.variants.map(v=>`assets/${v.file} ${v.width}w`).join(', ');
