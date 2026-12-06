@@ -151,3 +151,5 @@ section { padding: 88px 24px; }
 
 .bonus { min-width: 0; max-width: 100%; }
 @media(max-width:700px){.bonuses{grid-template-columns:minmax(0,1fr)}}
+
+.hero-photo picture { display: block; }

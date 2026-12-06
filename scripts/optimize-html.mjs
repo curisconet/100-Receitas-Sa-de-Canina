@@ -6,16 +6,21 @@ const fonts=`@font-face{font-family:Nunito;font-style:normal;font-weight:200 100
 export function optimizeHTML(html){
  html=html.replace(/<link rel="stylesheet" href="assets\/(?:tokens|style|refinement)\.css">/g,'');
  html=html.replace('</head>',`<link rel="preload" href="assets/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin><style>${fonts+css}</style></head>`);
+ if(html.includes('abertura-antes-depois.png')) html=html.replace('<head>', '<head><link rel="preload" as="image" type="image/avif" href="assets/abertura-antes-depois-w800.avif" imagesrcset="assets/abertura-antes-depois-w480.avif 480w, assets/abertura-antes-depois-w800.avif 800w, assets/abertura-antes-depois-w1200.avif 1200w" imagesizes="(max-width: 700px) calc(100vw - 40px), 800px" fetchpriority="high">');
  html=html.replace(/<img\b[^>]*>/g,tag=>{
   const file=tag.match(/src="assets\/([^"]+)"/)?.[1], m=manifest[file];if(!m)return tag;
   const hero=file==='abertura-antes-depois.png';
-  const deferred=/^(pagina-demonstrativa|depoimento|problema-)/.test(file);
+  const deferred=!hero;
   const sizes=hero?'(max-width: 700px) calc(100vw - 40px), 800px':file.startsWith('pagina-demonstrativa')?'(max-width: 460px) 78vw, 360px':file.startsWith('depoimento')?'(max-width: 460px) 65vw, 290px':/mockup-0/.test(file)?'340px':file.includes('kit-completo')?'420px':file.startsWith('problema')?'280px':'(max-width: 700px) calc(100vw - 80px), 560px';
   const fallback=m.variants.at(-1).file;
   const srcset=m.variants.map(v=>`assets/${v.file} ${v.width}w`).join(', ');
   tag=tag.replace(/\s(?:width|height|decoding)="[^"]*"/g,'').replace(`src="assets/${file}"`,`${deferred?'data-src':'src'}="assets/${fallback}" ${deferred?'data-srcset':'srcset'}="${srcset}" sizes="${sizes}"`);
   tag=tag.replace('>',` width="${m.width}" height="${m.height}" decoding="async">`);
   if(deferred)tag=tag.replace('loading="lazy"','loading="eager"');
+  if(hero){
+   const avifset=[480,800,1200].map(w=>'assets/abertura-antes-depois-w'+w+'.avif '+w+'w').join(', ');
+   tag='<picture><source type="image/avif" srcset="'+avifset+'" sizes="'+sizes+'">'+tag+'</picture>';
+  }
   return tag;
  });
  return html.replace('src="assets/app.js"','src="assets/app.js?v='+createHash('sha256').update(fs.readFileSync('assets/app.js')).digest('hex').slice(0,12)+'"');

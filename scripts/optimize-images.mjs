@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
 const html=fs.readFileSync('dist/index.html','utf8')+fs.readFileSync('dist/design-system.html','utf8');
-const files=[...new Set([...html.matchAll(/src="assets\/([^"?]+\.(?:png|webp))"/g)].map(m=>m[1]))];
+const files=fs.existsSync('assets/image-manifest.json') ? Object.keys(JSON.parse(fs.readFileSync('assets/image-manifest.json','utf8'))) : [...new Set([...html.matchAll(/src="assets\/([^"?]+\.(?:png|webp))"/g)].map(m=>m[1]))];
 const manifest={};
 for(const file of files){
  const input='assets/'+file, meta=await sharp(input).metadata();
@@ -11,6 +11,7 @@ for(const file of files){
  for(const width of widths.filter(w=>w<=meta.width)){
   const output=file.replace(/\.(png|webp)$/,`-w${width}.webp`);
   await sharp(input).resize({width,withoutEnlargement:true}).webp({quality:textImage?86:80,effort:5}).toFile('assets/'+output);
+  if(file==='abertura-antes-depois.png') await sharp(input).resize({width}).avif({quality:55,effort:6}).toFile('assets/'+output.replace('.webp','.avif'));
   variants.push({file:output,width,bytes:fs.statSync('assets/'+output).size});
  }
  manifest[file]={width:meta.width,height:meta.height,originalBytes:fs.statSync(input).size,variants};

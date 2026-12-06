@@ -19,7 +19,7 @@ const observeImages = root => root.querySelectorAll('img[data-src]').forEach(img
 observeImages(document);
 
 // Carrosséis contínuos: toque nativo, arraste, teclado e pausa explícita.
-document.querySelectorAll('.problem-carousel').forEach(carousel => {
+function initializeCarousel(carousel) {
   const track = carousel.querySelector('.problem-track');
   const originals = [...track.children];
   const pause = carousel.querySelector('[data-carousel-pause]');
@@ -98,4 +98,13 @@ document.querySelectorAll('.problem-carousel').forEach(carousel => {
     }
     animationFrame = visible ? requestAnimationFrame(animate) : 0;
   };
-});
+}
+// Mount clones and measure only when the carousel approaches the viewport.
+const carouselObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    initializeCarousel(entry.target);
+    carouselObserver.unobserve(entry.target);
+  }
+}, { rootMargin: '500px' });
+document.querySelectorAll('.problem-carousel').forEach(carousel => carouselObserver.observe(carousel));
