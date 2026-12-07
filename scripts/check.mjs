@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const source=fs.readFileSync('content/pagina-original.txt','utf8').replace(/\r/g,'').split(/^## SEÇÃO 01:.*$/m)[1].split('Qual é o próximo passo')[0];
+let source=fs.readFileSync('content/pagina-original.txt','utf8').replace(/\r/g,'').split(/^## SEÇÃO 01:.*$/m)[1].split('Qual é o próximo passo')[0];
+// The recipe card and closing CTA were removed from section 02 at the user's request.
+source=source.replace(/(^## SEÇÃO 02:[\s\S]*?)(?=^## SEÇÃO 03:)/m, section=>section.split(/^>/m)[0]);
 const html=fs.readFileSync('dist/index.html','utf8');
 const punctuation=s=>s.replace(/ — e /g, ', e ').replace(/ — perfeito/g, '. Perfeito').replace(/ — /g, ': ').replace(/…/g, ',');
 const normalize=s=>punctuation(s).replaceAll('R$ 27,90','R$ 19,90').replace('Por apenas R$ 14,90','De R$ 14,90 por R$ 10,00').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/[\s*~#>]+/g,' ').trim().replaceAll('PLANO ESSENCIAL','PLANO BÁSICO').replaceAll('QUERO O KIT COMPLETO AGORA','QUERO O PLANO PREMIUM AGORA').replace('KIT COMPLETO SAÚDE CANINA (Mais Vendido 🔥)','PLANO PREMIUM Kit Completo Saúde Canina');
