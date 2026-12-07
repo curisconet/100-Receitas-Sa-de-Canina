@@ -153,3 +153,18 @@ section { padding: 88px 24px; }
 @media(max-width:700px){.bonuses{grid-template-columns:minmax(0,1fr)}}
 
 .hero-photo picture { display: block; }
+
+/* Do not animate a distant testimonial strip or blur large mobile surfaces. */
+.testimonial-track { animation-play-state: paused; }
+.testimonials.is-visible .testimonial-track { animation-play-state: running; }
+@media(max-width:700px) {
+ .topbar,.recipe,.spec,.plan,.bonus,.faq details,.solution li,.guarantee {
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+  box-shadow:0 6px 18px #1e3f3210,inset 0 1px 0 #fff;
+ }
+}
+
+.urgency-banner { position:sticky; top:0; z-index:100; background:#b52b24; color:#fff; padding:8px 16px; text-align:center; }
+.urgency-banner p { margin:0 auto; max-width:960px; font-size:14px; font-weight:700; line-height:1.4; }
+html { scroll-padding-top:76px; }
+@media(max-width:380px){.urgency-banner{padding:7px 12px}.urgency-banner p{font-size:13px}}

@@ -6,7 +6,7 @@ const fonts=`@font-face{font-family:Nunito;font-style:normal;font-weight:200 100
 export function optimizeHTML(html){
  html=html.replace(/<link rel="stylesheet" href="assets\/(?:tokens|style|refinement)\.css">/g,'');
  html=html.replace('</head>',`<link rel="preload" href="assets/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin><style>${fonts+css}</style></head>`);
- if(html.includes('abertura-antes-depois.png')) html=html.replace('<head>', '<head><link rel="preconnect" href="https://tracking.utmify.com.br"><link rel="preload" as="image" type="image/avif" href="assets/abertura-antes-depois-w800.avif" imagesrcset="assets/abertura-antes-depois-w480.avif 480w, assets/abertura-antes-depois-w800.avif 800w, assets/abertura-antes-depois-w1200.avif 1200w" imagesizes="(max-width: 700px) calc(100vw - 40px), 800px" fetchpriority="high">');
+ if(html.includes('abertura-antes-depois.png')) html=html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://tracking.utmify.com.br"><link rel="preload" as="image" type="image/avif" href="assets/abertura-antes-depois-w800.avif" imagesrcset="assets/abertura-antes-depois-w480.avif 480w, assets/abertura-antes-depois-w800.avif 800w, assets/abertura-antes-depois-w1200.avif 1200w" imagesizes="(max-width: 700px) calc(100vw - 40px), 800px" fetchpriority="high">');
  html=html.replace(/<img\b[^>]*>/g,tag=>{
   const file=tag.match(/src="assets\/([^"]+)"/)?.[1], m=manifest[file];if(!m)return tag;
   const hero=file==='abertura-antes-depois.png';

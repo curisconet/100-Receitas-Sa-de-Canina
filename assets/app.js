@@ -108,3 +108,18 @@ const carouselObserver = new IntersectionObserver(entries => {
   }
 }, { rootMargin: '500px' });
 document.querySelectorAll('.problem-carousel').forEach(carousel => carouselObserver.observe(carousel));
+
+const testimonialObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.classList.toggle('is-visible', entry.isIntersecting);
+});
+document.querySelectorAll('.testimonials').forEach(section => testimonialObserver.observe(section));
+
+// The offer date follows Brazil time, regardless of the visitor's timezone.
+function updateOfferDate(now = new Date()) {
+ const date = new Intl.DateTimeFormat('pt-BR', { day:'2-digit', month:'2-digit', timeZone:'America/Sao_Paulo' }).format(now);
+ document.querySelectorAll('[data-offer-date]').forEach(el => { el.textContent = ', ' + date; });
+}
+updateOfferDate();
+window.addEventListener('pageshow', () => updateOfferDate());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) updateOfferDate(); });
+setInterval(() => { if (!document.hidden) updateOfferDate(); }, 60000);
